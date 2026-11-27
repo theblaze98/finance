@@ -51,7 +51,8 @@ jobs:
       - name: Configurar Android SDK
         uses: android-actions/setup-android@v3
         with:
-          packages: 'tools platform-tools platforms;android-35 build-tools;35.0.0'
+          # 'tools' fue eliminado del SDK manager: instalarlo falla con exit code 1.
+          packages: 'platform-tools platforms;android-35 build-tools;35.0.0'
 
       - name: Instalar dependencias
         run: npm ci
