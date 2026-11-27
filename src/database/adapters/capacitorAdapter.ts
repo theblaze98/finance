@@ -19,13 +19,18 @@ export async function createCapacitorDatabase(): Promise<Database> {
     false,
   );
   await connection.open();
-  await connection.execute('PRAGMA foreign_keys = ON;');
+  // El plugin envuelve execute() en su propia transacción por defecto;
+  // aquí no queremos transacción implícita.
+  await connection.execute('PRAGMA foreign_keys = ON;', false);
 
   const tx: DbTransaction = {
     async execute(sql, values) {
       const parameters = normalizeValues(values);
       if (parameters.length > 0) await connection.run(sql, parameters, false);
-      else await connection.execute(sql);
+      // Dentro de work() ya hicimos beginTransaction(): pasar false evita
+      // que el plugin intente abrir otra transacción y falle con
+      // "Execute: Failed in ... Already in transaction".
+      else await connection.execute(sql, false);
     },
     async query<T>(sql: string, values?: readonly DbValue[]): Promise<T[]> {
       const result = await connection.query(sql, normalizeValues(values));
