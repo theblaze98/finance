@@ -1355,6 +1355,44 @@ ion-textarea[fill='solid'][rows] {
   min-height: 92px;
 }
 
+/*
+ * Ionic MD cambia --background en hover/focus con sus propios tokens claros
+ * (#e6e6e6 / #d9d9d9), que se ven blancos en el tema oscuro. Fijamos esos
+ * estados a la paleta del tema para que el fondo nunca se aclare.
+ */
+ion-input[fill='solid']:not(.amount-input).has-focus,
+ion-select[fill='solid'].has-focus,
+ion-select[fill='solid'].select-expanded,
+ion-textarea[fill='solid'][rows].has-focus {
+  --background: var(--bg-secondary);
+  --border-color: var(--border);
+}
+
+ion-input.amount-input[fill='solid'].has-focus {
+  --background: transparent;
+  --border-color: transparent;
+}
+
+@media (any-hover: hover) {
+  ion-input[fill='solid']:not(.amount-input):hover,
+  ion-select[fill='solid']:hover,
+  ion-textarea[fill='solid'][rows]:hover {
+    --background: var(--bg-secondary);
+    --border-color: var(--border);
+  }
+
+  ion-input.amount-input[fill='solid']:hover {
+    --background: transparent;
+    --border-color: transparent;
+  }
+}
+
+.field.has-error ion-input[fill='solid']:not(.amount-input),
+.field.has-error ion-select[fill='solid'],
+.field.has-error ion-textarea[fill='solid'][rows] {
+  --border-color: var(--negative);
+}
+
 .amount-shell {
   padding: var(--space-4);
   margin-bottom: var(--space-3);
@@ -1467,6 +1505,11 @@ ion-textarea[fill='solid'][rows] {
 
 .settings-select {
   width: 120px;
+  flex-shrink: 0;
+}
+
+.theme-select {
+  width: 150px;
   flex-shrink: 0;
 }
 

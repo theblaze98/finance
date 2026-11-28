@@ -30,6 +30,12 @@ const CURRENCY_OPTIONS: AppSelectOption<string>[] = [
   { value: 'VES', label: 'VES', description: 'Bolívar venezolano' },
 ];
 
+const THEME_OPTIONS: AppSelectOption<string>[] = [
+  { value: 'dark', label: 'Oscuro', description: 'Contraste alto, predeterminado' },
+  { value: 'light', label: 'Claro', description: 'Fondo claro y texto oscuro' },
+  { value: 'system', label: 'Sistema', description: 'Sigue la preferencia del dispositivo' },
+];
+
 export function SettingsPage() {
   const { rate, history, update, load: loadRate } = useRateStore();
   const { settings, update: updateSettings, load: loadSettings } = useSettingsStore();
@@ -215,16 +221,13 @@ export function SettingsPage() {
                 <p className="settings-label">Tema</p>
                 <p className="settings-value">Oscuro es el predeterminado</p>
               </div>
-              <IonSegment
+              <AppSelect
+                className="theme-select"
+                ariaLabel="Tema"
                 value={settings?.theme ?? 'dark'}
-                onIonChange={(event) => void changeSetting({ theme: event.detail.value as ThemeMode })}
-                className="w-[200px] shrink-0"
-                aria-label="Tema"
-              >
-                <IonSegmentButton value="dark"><span className="text-[11px]">Oscuro</span></IonSegmentButton>
-                <IonSegmentButton value="light"><span className="text-[11px]">Claro</span></IonSegmentButton>
-                <IonSegmentButton value="system"><span className="text-[11px]">Sistema</span></IonSegmentButton>
-              </IonSegment>
+                options={THEME_OPTIONS}
+                onChange={(theme) => void changeSetting({ theme: theme as ThemeMode })}
+              />
             </div>
             <div className="settings-row">
               <div>
