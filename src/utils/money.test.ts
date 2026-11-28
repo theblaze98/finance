@@ -23,6 +23,7 @@ describe('operaciones monetarias exactas', () => {
     expect(formatMoney(45000, 'VES')).toContain('450,000');
     expect(formatMoney(1, 'USD')).toContain('0,010');
     expect(formatMoney(450.123456, 'VES')).toContain('4,501');
+    expect(formatMoney(188823.999, 'USD')).toContain('1.888,240');
     expect(formatMoney(-1234, 'USD')).toContain('-');
     expect(formatCompactMoney(1234000, 'USD')).toContain('12,340');
   });

@@ -16,6 +16,15 @@ function truncate(value: Big, decimals: number): Big {
   return value.round(decimals, Big.roundDown);
 }
 
+/**
+ * Redondeo al más cercano solo para la vista. El cálculo y la persistencia
+ * siguen truncando; así un valor 1888,2399… se muestra como 1888,240 y no
+ * como 1888,239.
+ */
+function roundForDisplay(value: Big, decimals: number): Big {
+  return value.round(decimals, Big.roundHalfUp);
+}
+
 export function amountToMinor(input: string): number {
   const value = new Big(input.trim()).times(MINOR_PER_UNIT);
   return Number(truncate(value, 0).toString());
@@ -33,7 +42,7 @@ export function formatMoney(
   options: { showSign?: boolean; showSymbol?: boolean } = {},
 ): string {
   const showSymbol = options.showSymbol !== false;
-  const absolute = truncate(new Big(minor).abs().div(MINOR_PER_UNIT), DISPLAY_DECIMALS);
+  const absolute = roundForDisplay(new Big(minor).abs().div(MINOR_PER_UNIT), DISPLAY_DECIMALS);
   const [whole, decimals] = absolute.toFixed(DISPLAY_DECIMALS).split('.');
   const grouped = new Intl.NumberFormat('es-VE', { maximumFractionDigits: 0 }).format(Number(whole));
   const sign = minor < 0 ? '-' : options.showSign === true && minor > 0 ? '+' : '';
@@ -46,7 +55,7 @@ export function formatCompactMoney(minor: number, currency: Currency): string {
   const abs = units.abs();
   const suffix = abs.gte(1_000_000) ? 'MM' : abs.gte(1000) ? 'mil' : '';
   const divisor = suffix === 'MM' ? new Big(1_000_000) : suffix === 'mil' ? new Big(1000) : new Big(1);
-  const [whole, decimals] = truncate(units.div(divisor), DISPLAY_DECIMALS)
+  const [whole, decimals] = roundForDisplay(units.div(divisor), DISPLAY_DECIMALS)
     .toFixed(DISPLAY_DECIMALS)
     .split('.');
   const grouped = new Intl.NumberFormat('es-VE', { maximumFractionDigits: 0 }).format(Number(whole));
