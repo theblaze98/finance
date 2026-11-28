@@ -115,7 +115,7 @@ describe('transferencias', () => {
       fromWalletId: usd.id, toWalletId: ves.id, amount: '10',
       occurredAt: nowIso(), description: null,
     });
-    expect(transfer.rate).toBe('450.000000');
+    expect(transfer.rate).toBe('450.0000000000');
     expect(transfer.usdVesRate).toBe('450');
     expect(transfer.toAmountMinor).toBe(450000);
     const balances = await listWalletsWithBalance();
@@ -125,6 +125,20 @@ describe('transferencias', () => {
     expect(totals.incomeMinor).toBe(0);
     expect(totals.expenseMinor).toBe(0);
     expect(await verifyIntegrity(database)).toEqual([]);
+  });
+
+  it('trunca la conversión al persistir en lugar de redondear al alza', async () => {
+    const usd = await createWallet({ name: 'USD', currency: 'USD', initialBalance: '1' });
+    const ves = await createWallet({ name: 'VES', currency: 'VES', initialBalance: '0' });
+    await setRate('450.123456');
+    const transfer = await createTransfer({
+      fromWalletId: usd.id, toWalletId: ves.id, amount: '1',
+      occurredAt: nowIso(), description: null,
+    });
+    expect(transfer.rate).toBe('450.1234560000');
+    expect(transfer.toAmountMinor).toBe(45012);
+    const balances = await listWalletsWithBalance();
+    expect(balances.find((item) => item.id === ves.id)?.balanceMinor).toBe(45012);
   });
 
   it('rechaza una transferencia sin saldo sin dejar registros', async () => {

@@ -1,6 +1,6 @@
 import { Cell, Pie, PieChart, ResponsiveContainer, Tooltip } from 'recharts';
 import type { CategorySlice, Currency } from '@/types/finance';
-import { formatMoney } from '@/utils/money';
+import { formatMoney, MINOR_PER_UNIT } from '@/utils/money';
 
 interface Props {
   slices: CategorySlice[];
@@ -13,7 +13,7 @@ export function CategoryPie({ slices, currency }: Props) {
   }
   const data = slices.map((slice, index) => ({
     ...slice,
-    value: slice.totalMinor / 100,
+    value: slice.totalMinor / MINOR_PER_UNIT,
     fill: `var(--chart-${(index % 6) + 1})`,
   }));
 
@@ -25,7 +25,7 @@ export function CategoryPie({ slices, currency }: Props) {
             <Cell key={slice.name} fill={slice.fill} />
           ))}
         </Pie>
-        <Tooltip formatter={(value) => formatMoney(Math.round(Number(value) * 100), currency)} />
+        <Tooltip formatter={(value) => formatMoney(Number(value) * MINOR_PER_UNIT, currency)} />
       </PieChart>
     </ResponsiveContainer>
   );

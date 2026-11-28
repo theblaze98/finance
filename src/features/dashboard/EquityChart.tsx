@@ -8,7 +8,7 @@ import {
   YAxis,
 } from 'recharts';
 import type { Currency, EquityPoint } from '@/types/finance';
-import { formatCompactMoney, formatMoney } from '@/utils/money';
+import { formatCompactMoney, formatMoney, MINOR_PER_UNIT } from '@/utils/money';
 
 interface Props {
   data: EquityPoint[];
@@ -18,7 +18,7 @@ interface Props {
 export function EquityChart({ data, currency }: Props) {
   const chartData = data.map((point) => ({
     label: point.date.slice(5),
-    patrimonio: (currency === 'USD' ? point.usdMinor : point.vesMinor) / 100,
+    patrimonio: (currency === 'USD' ? point.usdMinor : point.vesMinor) / MINOR_PER_UNIT,
   }));
 
   return (
@@ -30,10 +30,10 @@ export function EquityChart({ data, currency }: Props) {
           tickLine={false}
           axisLine={false}
           width={50}
-          tickFormatter={(value: number) => formatCompactMoney(Math.round(value * 100), currency)}
+          tickFormatter={(value: number) => formatCompactMoney(value * MINOR_PER_UNIT, currency)}
           className="chart-axis"
         />
-        <Tooltip formatter={(value) => formatMoney(Math.round(Number(value) * 100), currency)} />
+        <Tooltip formatter={(value) => formatMoney(Number(value) * MINOR_PER_UNIT, currency)} />
         <Area
           type="monotone"
           dataKey="patrimonio"

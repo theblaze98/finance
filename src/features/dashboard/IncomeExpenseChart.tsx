@@ -9,7 +9,7 @@ import {
   YAxis,
 } from 'recharts';
 import type { Currency } from '@/types/finance';
-import { formatCompactMoney, formatMoney } from '@/utils/money';
+import { formatCompactMoney, formatMoney, MINOR_PER_UNIT } from '@/utils/money';
 import type { ComparisonPoint } from '@/services/statsService';
 
 interface Props {
@@ -20,8 +20,8 @@ interface Props {
 export function IncomeExpenseChart({ data, currency }: Props) {
   const chartData = data.map((point) => ({
     label: point.label,
-    ingresos: point.incomeMinor / 100,
-    gastos: point.expenseMinor / 100,
+    ingresos: point.incomeMinor / MINOR_PER_UNIT,
+    gastos: point.expenseMinor / MINOR_PER_UNIT,
   }));
 
   return (
@@ -33,10 +33,10 @@ export function IncomeExpenseChart({ data, currency }: Props) {
           tickLine={false}
           axisLine={false}
           width={52}
-          tickFormatter={(value: number) => formatCompactMoney(Math.round(value * 100), currency)}
+          tickFormatter={(value: number) => formatCompactMoney(value * MINOR_PER_UNIT, currency)}
           className="chart-axis"
         />
-        <Tooltip formatter={(value) => formatMoney(Math.round(Number(value) * 100), currency)} />
+        <Tooltip formatter={(value) => formatMoney(Number(value) * MINOR_PER_UNIT, currency)} />
         <Legend wrapperStyle={{ fontSize: 10 }} />
         <Bar dataKey="ingresos" name="Ingresos" fill="var(--positive)" radius={[4, 4, 0, 0]} />
         <Bar dataKey="gastos" name="Gastos" fill="var(--negative)" radius={[4, 4, 0, 0]} />

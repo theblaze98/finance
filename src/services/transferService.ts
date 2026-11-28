@@ -11,7 +11,7 @@ import {
 import { deleteTransaction, insertTransaction } from '@/repositories/transactionRepository';
 import { transferInputSchema, type TransferInput } from '@/schemas/finance';
 import type { Transaction, Transfer } from '@/types/finance';
-import { amountToMinor, convertMinor, rateBetween } from '@/utils/money';
+import { amountToMinor, convertMinor, rateBetween, toStoredMinor } from '@/utils/money';
 import { newId } from '@/utils/id';
 import { nowIso, toIso } from '@/utils/dates';
 
@@ -38,7 +38,7 @@ export async function createTransfer(input: TransferInput): Promise<Transfer> {
 
     const rateRow = await getCurrentRate(tx);
     const appliedRate = rateBetween(from.currency, to.currency, rateRow.usdToVes);
-    const received = convertMinor(sent, appliedRate);
+    const received = toStoredMinor(convertMinor(sent, appliedRate));
     if (received <= 0) throw new Error('El monto recibido debe ser mayor a cero');
 
     const id = newId();
