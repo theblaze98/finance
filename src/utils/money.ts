@@ -3,10 +3,10 @@ import type { Currency } from '@/types/finance';
 
 /**
  * Los saldos se guardan en centavos (enteros), pero las conversiones conservan
- * más precisión y la vista muestra siempre tres decimales, sin redondear al alza.
+ * más precisión. La vista muestra dos decimales, igual que se registraron.
  */
 export const MINOR_PER_UNIT = 100;
-export const DISPLAY_DECIMALS = 3;
+export const DISPLAY_DECIMALS = 2;
 const EXACT_MINOR_DECIMALS = 12;
 
 const SYMBOLS: Record<Currency, string> = { VES: 'Bs', USD: '$' };
@@ -18,8 +18,8 @@ function truncate(value: Big, decimals: number): Big {
 
 /**
  * Redondeo al más cercano solo para la vista. El cálculo y la persistencia
- * siguen truncando; así un valor 1888,2399… se muestra como 1888,240 y no
- * como 1888,239.
+ * siguen truncando; los importes guardados no se alteran y un valor
+ * 1888,2399… se muestra como 1888,24, igual que se registró.
  */
 function roundForDisplay(value: Big, decimals: number): Big {
   return value.round(decimals, Big.roundHalfUp);
@@ -35,7 +35,7 @@ export function minorToDecimalString(minor: number): string {
   return new Big(minor).div(MINOR_PER_UNIT).toFixed(2);
 }
 
-/** Formateo con tres decimales y sin artefactos de punto flotante. */
+/** Formateo con dos decimales y sin artefactos de punto flotante. */
 export function formatMoney(
   minor: number,
   currency: Currency,

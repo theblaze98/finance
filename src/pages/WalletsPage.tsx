@@ -27,13 +27,11 @@ import { useSettingsStore } from '@/store/settingsStore';
 import { errorMessage, useUiStore } from '@/store/uiStore';
 import { useWalletStore } from '@/store/walletStore';
 import type { WalletWithBalance } from '@/types/finance';
-import { formatMoney } from '@/utils/money';
 
 export function WalletsPage() {
   const { wallets, archive, remove } = useWalletStore();
   const rate = useRateStore((state) => state.rate);
   const settings = useSettingsStore((state) => state.settings);
-  const hideAmounts = useUiStore((state) => state.hideAmounts);
   const notify = useUiStore((state) => state.notify);
   const [formOpen, setFormOpen] = useState(false);
   const [editing, setEditing] = useState<WalletWithBalance | null>(null);
@@ -101,11 +99,6 @@ export function WalletsPage() {
         </div>
         <div className="shrink-0 text-right">
           <CurrencyAmount minor={wallet.balanceMinor} currency={wallet.currency} className="wallet-row-balance" />
-          <div className="amount-secondary mt-1">
-            {hideAmounts
-              ? '••••••'
-              : formatMoney(displayAmount(wallet.balanceMinor, wallet.currency, display, currentRate), display)}
-          </div>
         </div>
       </div>
       <div className="wallet-actions">

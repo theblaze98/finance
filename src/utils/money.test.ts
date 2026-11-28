@@ -19,13 +19,13 @@ describe('operaciones monetarias exactas', () => {
     expect(amountToMinor('1234567890.99')).toBe(123456789099);
   });
 
-  it('muestra siempre tres decimales sin artefactos ni aumentos', () => {
-    expect(formatMoney(45000, 'VES')).toContain('450,000');
-    expect(formatMoney(1, 'USD')).toContain('0,010');
-    expect(formatMoney(450.123456, 'VES')).toContain('4,501');
-    expect(formatMoney(188823.999, 'USD')).toContain('1.888,240');
+  it('muestra dos decimales como se registraron, sin artefactos', () => {
+    expect(formatMoney(45000, 'VES')).toContain('450,00');
+    expect(formatMoney(1, 'USD')).toContain('0,01');
+    expect(formatMoney(450.123456, 'VES')).toContain('4,50');
+    expect(formatMoney(188823.999, 'USD')).toContain('1.888,24');
     expect(formatMoney(-1234, 'USD')).toContain('-');
-    expect(formatCompactMoney(1234000, 'USD')).toContain('12,340');
+    expect(formatCompactMoney(1234000, 'USD')).toContain('12,34');
   });
 
   it('muestra tasas sin ceros decimales sobrantes y sin redondear al alza', () => {
