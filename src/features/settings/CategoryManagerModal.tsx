@@ -5,10 +5,9 @@ import {
   IonIcon,
   IonInput,
   IonModal,
-  IonSelect,
-  IonSelectOption,
 } from '@ionic/react';
 import { createOutline, trashOutline } from 'ionicons/icons';
+import { AppSelect, type AppSelectOption } from '@/components/AppSelect';
 import { ConfirmDialog } from '@/components/ConfirmDialog';
 import { FormField } from '@/components/FormField';
 import { ModalHeader } from '@/components/ModalHeader';
@@ -24,6 +23,11 @@ interface Props {
 }
 
 const DEFAULT_COLOR = '#52525b';
+
+const KIND_OPTIONS: AppSelectOption<string>[] = [
+  { value: 'expense', label: 'Gasto', description: 'Categoría para egresos' },
+  { value: 'income', label: 'Ingreso', description: 'Categoría para entradas' },
+];
 
 export function CategoryManagerModal({ open, onDismiss }: Props) {
   const modalRef = useRef<HTMLIonModalElement>(null);
@@ -72,7 +76,7 @@ export function CategoryManagerModal({ open, onDismiss }: Props) {
   };
 
   return (
-    <IonModal ref={modalRef} isOpen={open} onIonModalDidDismiss={onDismiss} initialBreakpoint={1} breakpoints={[0, 1]}>
+    <IonModal ref={modalRef} className="sheet-modal" isOpen={open} onIonModalDidDismiss={onDismiss} initialBreakpoint={1} breakpoints={[0, 1]}>
       <ModalHeader title="Administrar categorías" onClose={close} />
       <IonContent className="ion-padding form-sheet">
         <form onSubmit={save} className="mb-6">
@@ -86,15 +90,13 @@ export function CategoryManagerModal({ open, onDismiss }: Props) {
             />
           </FormField>
           <FormField label="Tipo">
-            <IonSelect
-              fill="solid"
+            <AppSelect
+              ariaLabel="Tipo de categoría"
               value={form.values.kind}
+              options={KIND_OPTIONS}
               disabled={editing !== null}
-              onIonChange={(event) => form.setField('kind', event.detail.value as CategoryKind)}
-            >
-              <IonSelectOption value="expense">Gasto</IonSelectOption>
-              <IonSelectOption value="income">Ingreso</IonSelectOption>
-            </IonSelect>
+              onChange={(kind) => form.setField('kind', kind as CategoryKind)}
+            />
           </FormField>
           <div className="flex gap-2">
             <IonButton type="submit" size="small">{editing ? 'Guardar' : 'Agregar'}</IonButton>

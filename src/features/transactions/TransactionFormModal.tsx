@@ -1,17 +1,16 @@
 import {
   IonButton,
   IonContent,
-  IonDatetime,
   IonInput,
   IonModal,
   IonNote,
   IonSegment,
   IonSegmentButton,
-  IonSelect,
-  IonSelectOption,
   IonTextarea,
 } from '@ionic/react';
 import { useRef } from 'react';
+import { AppDatePicker } from '@/components/AppDatePicker';
+import { AppSelect, type AppSelectOption } from '@/components/AppSelect';
 import { FormField } from '@/components/FormField';
 import { ModalHeader } from '@/components/ModalHeader';
 import { useZodForm } from '@/hooks/useZodForm';
@@ -91,11 +90,16 @@ export function TransactionFormModal({ open, transaction, defaultType = 'expense
     (category) => category.kind === (form.values.type === 'income' ? 'income' : 'expense'),
   );
 
-  const dateValue = (value: string | string[] | number | null | undefined): string => {
-    if (Array.isArray(value)) return value[0] ?? toLocalInput(nowIso());
-    if (typeof value === 'string' && value.length > 0) return value;
-    return toLocalInput(nowIso());
-  };
+  const walletOptions: AppSelectOption<string>[] = availableWallets.map((wallet) => ({
+    value: wallet.id,
+    label: wallet.name,
+    description: wallet.currency,
+  }));
+
+  const categoryOptions: AppSelectOption<string>[] = [
+    { value: 'none', label: 'Sin categoría' },
+    ...relevantCategories.map((category) => ({ value: category.id, label: category.name })),
+  ];
 
   const currencyButton = (value: Currency) => {
     const label = <span className="text-[11px]">{value}</span>;
@@ -119,7 +123,7 @@ export function TransactionFormModal({ open, transaction, defaultType = 'expense
   });
 
   return (
-    <IonModal ref={modalRef} isOpen={open} onIonModalDidDismiss={onDismiss} initialBreakpoint={1} breakpoints={[0, 1]}>
+    <IonModal ref={modalRef} className="sheet-modal" isOpen={open} onIonModalDidDismiss={onDismiss} initialBreakpoint={1} breakpoints={[0, 1]}>
       <ModalHeader title={transaction ? 'Editar movimiento' : 'Nuevo movimiento'} onClose={close} />
       <IonContent className="ion-padding form-sheet">
         <form onSubmit={save}>
@@ -139,10 +143,11 @@ export function TransactionFormModal({ open, transaction, defaultType = 'expense
             <IonNote color="danger" className="mt-2 block text-[11px]">{form.errors.amount}</IonNote>
           ) : null}
 
+          <p className="eyebrow form-group-label">Operación</p>
           <IonSegment
             value={currency}
             onIonChange={(event) => changeCurrency(event.detail.value as Currency)}
-            className="mt-4"
+            className="form-segment"
             aria-label="Moneda del movimiento"
           >
             {currencyButton('USD')}
@@ -152,7 +157,7 @@ export function TransactionFormModal({ open, transaction, defaultType = 'expense
           <IonSegment
             value={form.values.type}
             onIonChange={(event) => form.setField('type', event.detail.value as EditableTransactionType)}
-            className="mt-3 mb-5"
+            className="form-segment"
             aria-label="Tipo de movimiento"
           >
             <IonSegmentButton value="income"><span className="text-[11px]">Ingreso</span></IonSegmentButton>
@@ -160,18 +165,15 @@ export function TransactionFormModal({ open, transaction, defaultType = 'expense
             <IonSegmentButton value="adjustment"><span className="text-[11px]">Ajuste</span></IonSegmentButton>
           </IonSegment>
 
+          <p className="eyebrow form-group-label">Detalle de la operación</p>
           <FormField label="Cartera" error={form.errors.walletId}>
-            <IonSelect
-              fill="solid"
+            <AppSelect
+              ariaLabel="Cartera"
               value={form.values.walletId}
-              onIonChange={(event) => form.setField('walletId', String(event.detail.value ?? ''))}
-            >
-              {availableWallets.map((wallet) => (
-                <IonSelectOption key={wallet.id} value={wallet.id}>
-                  {wallet.name} · {wallet.currency}
-                </IonSelectOption>
-              ))}
-            </IonSelect>
+              options={walletOptions}
+              onChange={(walletId) => form.setField('walletId', walletId)}
+              searchable
+            />
           </FormField>
 
           {form.values.type === 'adjustment' ? (
@@ -199,29 +201,22 @@ export function TransactionFormModal({ open, transaction, defaultType = 'expense
 
           {form.values.type !== 'adjustment' ? (
             <FormField label="Categoría">
-              <IonSelect
-                fill="solid"
+              <AppSelect
+                ariaLabel="Categoría"
                 value={form.values.categoryId ?? 'none'}
-                onIonChange={(event) => {
-                  const value = String(event.detail.value ?? 'none');
-                  form.setField('categoryId', value === 'none' ? null : value);
-                }}
-              >
-                <IonSelectOption value="none">Sin categoría</IonSelectOption>
-                {relevantCategories.map((category) => (
-                  <IonSelectOption key={category.id} value={category.id}>
-                    {category.name}
-                  </IonSelectOption>
-                ))}
-              </IonSelect>
+                options={categoryOptions}
+                onChange={(categoryId) => form.setField('categoryId', categoryId === 'none' ? null : categoryId)}
+                searchable
+              />
             </FormField>
           ) : null}
 
+          <p className="eyebrow form-group-label">Fecha y notas</p>
           <FormField label="Fecha y hora" error={form.errors.occurredAt}>
-            <IonDatetime
-              presentation="date-time"
+            <AppDatePicker
+              ariaLabel="Fecha y hora"
               value={form.values.occurredAt}
-              onIonChange={(event) => form.setField('occurredAt', dateValue(event.detail.value))}
+              onChange={(occurredAt) => form.setField('occurredAt', occurredAt)}
             />
           </FormField>
 

@@ -55,7 +55,7 @@ export function WalletFormModal({ open, wallet, onDismiss }: Props) {
   });
 
   return (
-    <IonModal ref={modalRef} isOpen={open} onIonModalDidDismiss={onDismiss} initialBreakpoint={1} breakpoints={[0, 1]}>
+    <IonModal ref={modalRef} className="sheet-modal" isOpen={open} onIonModalDidDismiss={onDismiss} initialBreakpoint={1} breakpoints={[0, 1]}>
       <ModalHeader title={wallet ? 'Editar cartera' : 'Nueva cartera'} onClose={close} />
       <IonContent className="ion-padding form-sheet">
         <form onSubmit={save}>

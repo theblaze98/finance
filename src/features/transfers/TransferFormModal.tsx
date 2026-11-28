@@ -1,15 +1,14 @@
 import {
   IonButton,
   IonContent,
-  IonDatetime,
   IonInput,
   IonModal,
   IonNote,
-  IonSelect,
-  IonSelectOption,
   IonTextarea,
 } from '@ionic/react';
 import { useRef } from 'react';
+import { AppDatePicker } from '@/components/AppDatePicker';
+import { AppSelect, type AppSelectOption } from '@/components/AppSelect';
 import { FormField } from '@/components/FormField';
 import { ModalHeader } from '@/components/ModalHeader';
 import { useZodForm } from '@/hooks/useZodForm';
@@ -25,12 +24,6 @@ interface Props {
   open: boolean;
   onDismiss: () => void;
 }
-
-const dateValue = (value: string | string[] | number | null | undefined): string => {
-  if (Array.isArray(value)) return value[0] ?? toLocalInput(nowIso());
-  if (typeof value === 'string' && value.length > 0) return value;
-  return toLocalInput(nowIso());
-};
 
 export function TransferFormModal({ open, onDismiss }: Props) {
   const modalRef = useRef<HTMLIonModalElement>(null);
@@ -55,6 +48,11 @@ export function TransferFormModal({ open, onDismiss }: Props) {
   const validAmount = /^\d{1,12}(\.\d{1,2})?$/.test(form.values.amount) && amountToMinor(form.values.amount) > 0;
   const appliedRate = from && to && rate ? rateBetween(from.currency, to.currency, rate.usdToVes) : null;
   const received = validAmount && appliedRate ? convertMinor(amountToMinor(form.values.amount), appliedRate) : 0;
+  const walletOptions: AppSelectOption<string>[] = wallets.map((wallet) => ({
+    value: wallet.id,
+    label: wallet.name,
+    description: `${wallet.currency} · ${formatMoney(wallet.balanceMinor, wallet.currency)}`,
+  }));
 
   const save = form.submit(async (data) => {
     try {
@@ -67,7 +65,7 @@ export function TransferFormModal({ open, onDismiss }: Props) {
   });
 
   return (
-    <IonModal ref={modalRef} isOpen={open} onIonModalDidDismiss={onDismiss} initialBreakpoint={1} breakpoints={[0, 1]}>
+    <IonModal ref={modalRef} className="sheet-modal" isOpen={open} onIonModalDidDismiss={onDismiss} initialBreakpoint={1} breakpoints={[0, 1]}>
       <ModalHeader title="Nueva transferencia" onClose={close} />
       <IonContent className="ion-padding form-sheet">
         <form onSubmit={save}>
@@ -86,31 +84,23 @@ export function TransferFormModal({ open, onDismiss }: Props) {
           </div>
 
           <FormField label="Cartera de origen" error={form.errors.fromWalletId}>
-            <IonSelect
-              fill="solid"
+            <AppSelect
+              ariaLabel="Cartera de origen"
               value={form.values.fromWalletId}
-              onIonChange={(event) => form.setField('fromWalletId', String(event.detail.value ?? ''))}
-            >
-              {wallets.map((wallet) => (
-                <IonSelectOption key={wallet.id} value={wallet.id}>
-                  {wallet.name} · {formatMoney(wallet.balanceMinor, wallet.currency)}
-                </IonSelectOption>
-              ))}
-            </IonSelect>
+              options={walletOptions}
+              onChange={(walletId) => form.setField('fromWalletId', walletId)}
+              searchable
+            />
           </FormField>
 
           <FormField label="Cartera de destino" error={form.errors.toWalletId}>
-            <IonSelect
-              fill="solid"
+            <AppSelect
+              ariaLabel="Cartera de destino"
               value={form.values.toWalletId}
-              onIonChange={(event) => form.setField('toWalletId', String(event.detail.value ?? ''))}
-            >
-              {wallets.map((wallet) => (
-                <IonSelectOption key={wallet.id} value={wallet.id}>
-                  {wallet.name} · {wallet.currency}
-                </IonSelectOption>
-              ))}
-            </IonSelect>
+              options={walletOptions}
+              onChange={(walletId) => form.setField('toWalletId', walletId)}
+              searchable
+            />
           </FormField>
 
           <p className="eyebrow mb-2">Monto enviado</p>
@@ -149,11 +139,11 @@ export function TransferFormModal({ open, onDismiss }: Props) {
             </div>
           ) : null}
 
-          <FormField label="Fecha y hora" error={form.errors.occurredAt} >
-            <IonDatetime
-              presentation="date-time"
+          <FormField label="Fecha y hora" error={form.errors.occurredAt}>
+            <AppDatePicker
+              ariaLabel="Fecha y hora"
               value={form.values.occurredAt}
-              onIonChange={(event) => form.setField('occurredAt', dateValue(event.detail.value))}
+              onChange={(occurredAt) => form.setField('occurredAt', occurredAt)}
             />
           </FormField>
 

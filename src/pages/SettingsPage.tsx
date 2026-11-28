@@ -8,13 +8,12 @@ import {
   IonPage,
   IonSegment,
   IonSegmentButton,
-  IonSelect,
-  IonSelectOption,
   IonTextarea,
   IonTitle,
   IonToolbar,
 } from '@ionic/react';
 import { downloadOutline, folderOpenOutline, settingsOutline } from 'ionicons/icons';
+import { AppSelect, type AppSelectOption } from '@/components/AppSelect';
 import { ConfirmDialog } from '@/components/ConfirmDialog';
 import { CategoryManagerModal } from '@/features/settings/CategoryManagerModal';
 import { exportBackup, importBackup, resetApp } from '@/services/backupService';
@@ -25,6 +24,11 @@ import { useTransferStore } from '@/store/transferStore';
 import { errorMessage, useUiStore } from '@/store/uiStore';
 import { useWalletStore } from '@/store/walletStore';
 import type { Currency, ThemeMode } from '@/types/finance';
+
+const CURRENCY_OPTIONS: AppSelectOption<string>[] = [
+  { value: 'USD', label: 'USD', description: 'Dólar estadounidense' },
+  { value: 'VES', label: 'VES', description: 'Bolívar venezolano' },
+];
 
 export function SettingsPage() {
   const { rate, history, update, load: loadRate } = useRateStore();
@@ -139,7 +143,7 @@ export function SettingsPage() {
             <p className="settings-note">
               Nunca se consultan tasas externas. Vigente: 1 USD = {rate?.usdToVes ?? '—'} VES.
             </p>
-            <div className="mt-4 flex items-end gap-2">
+            <div className="mt-5 flex items-end gap-3">
               <div className="min-w-0 flex-1">
                 <FieldLabel label="Valor de 1 USD" />
                 <IonInput
@@ -151,7 +155,7 @@ export function SettingsPage() {
               </div>
               <IonButton size="small" onClick={() => void saveRate()}>Guardar</IonButton>
             </div>
-            <div className="mt-3">
+            <div className="mt-4">
               <FieldLabel label="Nota (opcional)" />
               <IonInput
                 fill="solid"
@@ -164,8 +168,8 @@ export function SettingsPage() {
               />
             </div>
             {history.length > 1 ? (
-              <div className="mt-5">
-                <p className="eyebrow mb-2">Historial</p>
+              <div className="mt-6">
+                <p className="eyebrow mb-3">Historial</p>
                 {history.slice(0, 5).map((entry) => (
                   <div key={entry.id} className="detail-strip">
                     <span>1 USD = {entry.usdToVes} VES</span>
@@ -198,16 +202,13 @@ export function SettingsPage() {
                 <p className="settings-label">Moneda para nuevas carteras</p>
                 <p className="settings-value">Se usa al crear una cartera</p>
               </div>
-              <IonSelect
-                fill="solid"
+              <AppSelect
+                className="settings-select"
+                ariaLabel="Moneda predeterminada"
                 value={settings?.defaultWalletCurrency ?? 'USD'}
-                onIonChange={(event) => void changeSetting({ defaultWalletCurrency: event.detail.value as Currency })}
-                className="w-[110px]"
-                aria-label="Moneda predeterminada"
-              >
-                <IonSelectOption value="USD">USD</IonSelectOption>
-                <IonSelectOption value="VES">VES</IonSelectOption>
-              </IonSelect>
+                options={CURRENCY_OPTIONS}
+                onChange={(value) => void changeSetting({ defaultWalletCurrency: value as Currency })}
+              />
             </div>
             <div className="settings-row">
               <div>
@@ -239,7 +240,7 @@ export function SettingsPage() {
           <section className="settings-section">
             <h2 className="settings-title">Categorías</h2>
             <p className="settings-note">Personaliza las categorías de ingresos y gastos.</p>
-            <IonButton fill="outline" size="small" className="mt-4" onClick={() => setCategoriesOpen(true)}>
+            <IonButton fill="outline" size="small" className="mt-5" onClick={() => setCategoriesOpen(true)}>
               <IonIcon icon={settingsOutline} slot="start" />
               Administrar categorías
             </IonButton>
@@ -248,7 +249,7 @@ export function SettingsPage() {
           <section className="settings-section">
             <h2 className="settings-title">Copias de seguridad</h2>
             <p className="settings-note">Los datos nunca salen del dispositivo. Guarda el JSON donde prefieras.</p>
-            <div className="mt-4 flex flex-wrap gap-2">
+            <div className="mt-5 flex flex-wrap gap-3">
               <IonButton fill="outline" size="small" onClick={() => void doExport()}>
                 <IonIcon icon={downloadOutline} slot="start" />
                 Exportar datos
@@ -270,7 +271,7 @@ export function SettingsPage() {
                 event.target.value = '';
               }}
             />
-            <div className="mt-4">
+            <div className="mt-5">
               <FieldLabel label="O pega aquí un JSON de copia" />
               <IonTextarea
                 fill="solid"
@@ -303,12 +304,12 @@ export function SettingsPage() {
             <p className="settings-note">
               Restablece carteras, movimientos, categorías y tasa a los valores iniciales.
             </p>
-            <IonButton fill="outline" color="danger" size="small" className="mt-4" onClick={() => setResetOpen(true)}>
+            <IonButton fill="outline" color="danger" size="small" className="mt-5" onClick={() => setResetOpen(true)}>
               Restablecer aplicación
             </IonButton>
           </section>
 
-          <p className="py-6 text-center text-[10px] text-[var(--text-muted)]">
+          <p className="py-8 text-center text-[11px] text-[var(--text-muted)]">
             Finanzas VE · 100 % offline · Datos guardados en SQLite local
           </p>
         </div>

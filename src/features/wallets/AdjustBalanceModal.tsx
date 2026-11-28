@@ -52,7 +52,7 @@ export function AdjustBalanceModal({ open, wallet, onDismiss }: Props) {
   });
 
   return (
-    <IonModal ref={modalRef} isOpen={open} onIonModalDidDismiss={onDismiss} initialBreakpoint={0.85} breakpoints={[0, 0.85, 1]}>
+    <IonModal ref={modalRef} className="sheet-modal" isOpen={open} onIonModalDidDismiss={onDismiss} initialBreakpoint={0.85} breakpoints={[0, 0.85, 1]}>
       <ModalHeader title="Ajustar saldo" onClose={close} />
       <IonContent className="ion-padding form-sheet">
         {wallet ? (

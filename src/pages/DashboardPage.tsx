@@ -148,13 +148,13 @@ export function DashboardPage() {
               </section>
 
               <QuickActions
-                className="mt-4"
+                className="mt-5"
                 onIncome={() => openForm('income')}
                 onExpense={() => openForm('expense')}
                 onTransfer={() => setTransferOpen(true)}
               />
 
-              <section className="mt-7">
+              <section className="mt-8">
                 <div className="section-heading">
                   <h2 className="section-title">Resumen</h2>
                   <span className="eyebrow">Mes actual</span>
@@ -171,14 +171,14 @@ export function DashboardPage() {
                 />
               </section>
 
-              <section className="mt-7">
+              <section className="mt-8">
                 <div className="section-heading">
                   <h2 className="section-title">Distribución de gastos</h2>
                   <span className="eyebrow">Categorías</span>
                 </div>
                 <div className="surface-card p-5">
                   <CategoryPie slices={data.categories} currency={currency} />
-                  <div className="mt-3 space-y-2">
+                  <div className="mt-4 space-y-3">
                     {data.categories.slice(0, 5).map((slice, index) => (
                       <div key={slice.name} className="flex items-center justify-between text-xs">
                         <span className="flex items-center gap-2">
@@ -195,7 +195,7 @@ export function DashboardPage() {
                 </div>
               </section>
 
-              <section className="mt-7">
+              <section className="mt-8">
                 <div className="section-heading">
                   <h2 className="section-title">Ingresos vs. gastos</h2>
                   <span className="eyebrow">Últimos meses</span>
@@ -209,7 +209,7 @@ export function DashboardPage() {
                 </div>
               </section>
 
-              <section className="mt-7">
+              <section className="mt-8">
                 <div className="section-heading">
                   <h2 className="section-title">Evolución del patrimonio</h2>
                   <span className="eyebrow">Tendencia</span>
@@ -219,7 +219,7 @@ export function DashboardPage() {
                 </div>
               </section>
 
-              <section className="mt-7">
+              <section className="mt-8">
                 <div className="section-heading">
                   <h2 className="section-title">Carteras</h2>
                   <span className="eyebrow">
@@ -258,7 +258,7 @@ export function DashboardPage() {
                 </div>
               </section>
 
-              <section className="mt-7">
+              <section className="mt-8">
                 <div className="section-heading">
                   <h2 className="section-title">Últimos movimientos</h2>
                   <span className="eyebrow">Recientes</span>

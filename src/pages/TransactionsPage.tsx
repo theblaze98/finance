@@ -4,15 +4,14 @@ import {
   IonContent,
   IonHeader,
   IonIcon,
-  IonInput,
   IonPage,
   IonSearchbar,
-  IonSelect,
-  IonSelectOption,
   IonTitle,
   IonToolbar,
 } from '@ionic/react';
 import { chevronDownOutline, receiptOutline, trashOutline } from 'ionicons/icons';
+import { AppDatePicker } from '@/components/AppDatePicker';
+import { AppSelect, type AppSelectOption } from '@/components/AppSelect';
 import { ConfirmDialog } from '@/components/ConfirmDialog';
 import { EmptyState } from '@/components/EmptyState';
 import { LoadingState } from '@/components/LoadingState';
@@ -62,6 +61,15 @@ export function TransactionsPage() {
     }
     return Array.from(groups.entries());
   }, [transactions]);
+
+  const walletFilterOptions: AppSelectOption<string>[] = [
+    { value: 'all', label: 'Todas' },
+    ...wallets.map((wallet) => ({ value: wallet.id, label: wallet.name })),
+  ];
+  const categoryFilterOptions: AppSelectOption<string>[] = [
+    { value: 'all', label: 'Todas' },
+    ...categories.map((category) => ({ value: category.id, label: category.name })),
+  ];
 
   const activeFilters = [
     filter.search.trim() !== '',
@@ -128,7 +136,7 @@ export function TransactionsPage() {
             className="!px-0"
           />
 
-          <div className="mt-3">
+          <div className="mt-4">
             <button
               type="button"
               className="filter-toggle"
@@ -144,57 +152,44 @@ export function TransactionsPage() {
             {filtersOpen ? (
               <div className="filter-panel">
                 <div className="filter-grid">
-                  <IonSelect
-                    fill="solid"
+                  <AppSelect
                     label="Tipo"
-                    labelPlacement="stacked"
+                    ariaLabel="Tipo de movimiento"
                     value={filter.type}
-                    onIonChange={(event) => void setFilter({ type: event.detail.value as typeof filter.type })}
-                  >
-                    {TYPE_OPTIONS.map((option) => (
-                      <IonSelectOption key={option.value} value={option.value}>{option.label}</IonSelectOption>
-                    ))}
-                  </IonSelect>
-                  <IonSelect
-                    fill="solid"
+                    options={TYPE_OPTIONS}
+                    onChange={(value) => void setFilter({ type: value as typeof filter.type })}
+                    searchable
+                  />
+                  <AppSelect
                     label="Cartera"
-                    labelPlacement="stacked"
+                    ariaLabel="Cartera"
                     value={filter.walletId}
-                    onIonChange={(event) => void setFilter({ walletId: String(event.detail.value ?? 'all') })}
-                  >
-                    <IonSelectOption value="all">Todas</IonSelectOption>
-                    {wallets.map((wallet) => (
-                      <IonSelectOption key={wallet.id} value={wallet.id}>{wallet.name}</IonSelectOption>
-                    ))}
-                  </IonSelect>
-                  <IonSelect
-                    fill="solid"
+                    options={walletFilterOptions}
+                    onChange={(walletId) => void setFilter({ walletId })}
+                    searchable
+                  />
+                  <AppSelect
                     label="Categoría"
-                    labelPlacement="stacked"
+                    ariaLabel="Categoría"
                     value={filter.categoryId}
-                    onIonChange={(event) => void setFilter({ categoryId: String(event.detail.value ?? 'all') })}
-                  >
-                    <IonSelectOption value="all">Todas</IonSelectOption>
-                    {categories.map((category) => (
-                      <IonSelectOption key={category.id} value={category.id}>{category.name}</IonSelectOption>
-                    ))}
-                  </IonSelect>
-                  <div className="col-span-2 grid grid-cols-2 gap-2">
-                    <IonInput
-                      fill="solid"
-                      type="date"
+                    options={categoryFilterOptions}
+                    onChange={(categoryId) => void setFilter({ categoryId })}
+                    searchable
+                  />
+                  <div className="col-span-2 grid grid-cols-2 gap-3">
+                    <AppDatePicker
                       label="Desde"
-                      labelPlacement="stacked"
+                      ariaLabel="Fecha desde"
+                      dateOnly
                       value={filter.fromDate ?? ''}
-                      onIonInput={(event) => void setFilter({ fromDate: String(event.detail.value ?? '') || null })}
+                      onChange={(fromDate) => void setFilter({ fromDate: fromDate || null })}
                     />
-                    <IonInput
-                      fill="solid"
-                      type="date"
+                    <AppDatePicker
                       label="Hasta"
-                      labelPlacement="stacked"
+                      ariaLabel="Fecha hasta"
+                      dateOnly
                       value={filter.toDate ?? ''}
-                      onIonInput={(event) => void setFilter({ toDate: String(event.detail.value ?? '') || null })}
+                      onChange={(toDate) => void setFilter({ toDate: toDate || null })}
                     />
                   </div>
                 </div>

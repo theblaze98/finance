@@ -199,7 +199,7 @@ export function WalletsPage() {
                 ) : null}
               </div>
 
-              <section className="mt-7">
+              <section className="mt-8">
                 <h2 className="divider-label">Activas</h2>
                 <div className="surface-card px-5">
                   {active.length === 0 ? (
@@ -211,7 +211,7 @@ export function WalletsPage() {
               </section>
 
               {archived.length > 0 ? (
-                <section className="mt-7">
+                <section className="mt-8">
                   <h2 className="divider-label">Archivadas</h2>
                   <div className="surface-card px-5">{archived.map(renderWallet)}</div>
                 </section>

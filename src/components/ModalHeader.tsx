@@ -8,7 +8,8 @@ interface Props {
 
 export function ModalHeader({ title, onClose }: Props) {
   return (
-    <IonToolbar>
+    <IonToolbar className="modal-header">
+      <span className="sheet-handle" aria-hidden="true" />
       <h2 className="modal-title">{title}</h2>
       <IonButton fill="clear" slot="end" onClick={onClose} aria-label="Cerrar">
         <IonIcon icon={closeOutline} slot="icon-only" />

@@ -100,7 +100,7 @@ export function StatisticsPage() {
           <IonSegment
             value={period}
             onIonChange={(event) => setPeriod(event.detail.value as Period)}
-            className="mb-6"
+            className="mb-8"
             aria-label="Agrupación temporal"
           >
             <IonSegmentButton value="day"><span className="text-[11px]">Días</span></IonSegmentButton>
@@ -118,20 +118,20 @@ export function StatisticsPage() {
                     <h2 className="section-title">Balance mensual</h2>
                     <span className="eyebrow">{display}</span>
                   </div>
-                  <div className="grid grid-cols-3 gap-2">
-                    <div className="metric-card !p-4">
+                  <div className="grid grid-cols-3 gap-3">
+                    <div className="metric-card !p-5">
                       <div className="metric-label">Ingresos</div>
                       <div className="amount-primary value-positive mt-2 block !text-[12px]">
                         <CurrencyAmount minor={totals.incomeMinor} currency={display} />
                       </div>
                     </div>
-                    <div className="metric-card !p-4">
+                    <div className="metric-card !p-5">
                       <div className="metric-label">Gastos</div>
                       <div className="amount-primary value-negative mt-2 block !text-[12px]">
                         <CurrencyAmount minor={totals.expenseMinor} currency={display} />
                       </div>
                     </div>
-                    <div className="metric-card !p-4">
+                    <div className="metric-card !p-5">
                       <div className="metric-label">Neto</div>
                       <div className="amount-primary mt-2 block !text-[12px]">
                         <CurrencyAmount minor={totals.netMinor} currency={display} showSign />
@@ -141,7 +141,7 @@ export function StatisticsPage() {
                 </section>
               ) : null}
 
-              <section className="mt-7">
+              <section className="mt-8">
                 <div className="section-heading">
                   <h2 className="section-title">Ingresos frente a gastos</h2>
                   <span className="eyebrow">Por {period === 'day' ? 'día' : period === 'week' ? 'semana' : 'mes'}</span>
@@ -155,7 +155,7 @@ export function StatisticsPage() {
                 </div>
               </section>
 
-              <section className="mt-7">
+              <section className="mt-8">
                 <div className="section-heading">
                   <h2 className="section-title">Distribución por categoría</h2>
                   <span className="eyebrow">Mes actual</span>
@@ -163,7 +163,7 @@ export function StatisticsPage() {
                 <div className="surface-card p-5">
                   <CategoryPie slices={categories} currency={display} />
                   {categories.length > 0 ? (
-                    <div className="mt-2 space-y-2">
+                    <div className="mt-3 space-y-3">
                       {categories.slice(0, 6).map((slice, index) => (
                         <div key={slice.name} className="flex items-center justify-between text-xs">
                           <span className="flex items-center gap-2">
@@ -181,7 +181,7 @@ export function StatisticsPage() {
                 </div>
               </section>
 
-              <section className="mt-7">
+              <section className="mt-8">
                 <div className="section-heading">
                   <h2 className="section-title">Evolución del patrimonio</h2>
                   <span className="eyebrow">6 meses</span>
@@ -191,7 +191,7 @@ export function StatisticsPage() {
                 </div>
               </section>
 
-              <section className="mt-7">
+              <section className="mt-8">
                 <div className="section-heading">
                   <h2 className="section-title">Resúmenes</h2>
                   <span className="eyebrow">

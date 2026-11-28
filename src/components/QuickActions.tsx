@@ -10,7 +10,7 @@ interface Props {
 
 export function QuickActions({ onIncome, onExpense, onTransfer, className = '' }: Props) {
   return (
-    <div className={`grid grid-cols-3 gap-2 ${className}`} aria-label="Acciones rápidas">
+    <div className={`grid grid-cols-3 gap-3 ${className}`} aria-label="Acciones rápidas">
       <button type="button" className="quick-action" onClick={onIncome} aria-label="Registrar ingreso">
         <IonIcon icon={cashOutline} />
         <span>Ingreso</span>
