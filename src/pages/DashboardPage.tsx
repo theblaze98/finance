@@ -176,7 +176,7 @@ export function DashboardPage() {
                   <h2 className="section-title">Distribución de gastos</h2>
                   <span className="eyebrow">Categorías</span>
                 </div>
-                <div className="surface-card p-4">
+                <div className="surface-card p-5">
                   <CategoryPie slices={data.categories} currency={currency} />
                   <div className="mt-3 space-y-2">
                     {data.categories.slice(0, 5).map((slice, index) => (
@@ -200,7 +200,7 @@ export function DashboardPage() {
                   <h2 className="section-title">Ingresos vs. gastos</h2>
                   <span className="eyebrow">Últimos meses</span>
                 </div>
-                <div className="surface-card p-4">
+                <div className="surface-card p-5">
                   <IncomeExpenseChart data={data.comparison} currency={currency} />
                   <div className="chart-legend">
                     <span className="chart-legend-item"><span className="legend-dot income" />Ingresos</span>
@@ -214,7 +214,7 @@ export function DashboardPage() {
                   <h2 className="section-title">Evolución del patrimonio</h2>
                   <span className="eyebrow">Tendencia</span>
                 </div>
-                <div className="surface-card p-4">
+                <div className="surface-card p-5">
                   <EquityChart data={data.equity} currency={currency} />
                 </div>
               </section>
@@ -226,7 +226,7 @@ export function DashboardPage() {
                     {activeWallets.length} {activeWallets.length === 1 ? 'activa' : 'activas'}
                   </span>
                 </div>
-                <div className="surface-card px-4">
+                <div className="surface-card px-5">
                   {activeWallets.length === 0 ? (
                     <p className="py-6 text-center text-xs text-[var(--text-muted)]">Aún no hay carteras activas</p>
                   ) : (

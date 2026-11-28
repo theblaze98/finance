@@ -10,17 +10,17 @@ interface Props {
 
 export function FormField({ label, error, hint, children }: Props) {
   return (
-    <div className={`field mb-4 ${error ? 'has-error' : ''}`}>
-      <label className="mb-1.5 block text-[10px] font-semibold uppercase tracking-[0.12em] text-[var(--text-muted)]">
+    <div className={`field mb-5 ${error ? 'has-error' : ''}`}>
+      <label className="mb-2 block text-[10px] font-semibold uppercase tracking-[0.1em] text-[var(--text-muted)]">
         {label}
       </label>
       {children}
       {error ? (
-        <IonNote color="danger" className="mt-1.5 block text-[11px]">
+        <IonNote color="danger" className="mt-2 block text-[11px]">
           {error}
         </IonNote>
       ) : hint ? (
-        <IonNote className="mt-1.5 block text-[11px]">{hint}</IonNote>
+        <IonNote className="mt-2 block text-[11px]">{hint}</IonNote>
       ) : null}
     </div>
   );

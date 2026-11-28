@@ -136,7 +136,7 @@ export function TransactionFormModal({ open, transaction, defaultType = 'expense
             />
           </div>
           {form.errors.amount ? (
-            <IonNote color="danger" className="mt-1.5 block text-[11px]">{form.errors.amount}</IonNote>
+            <IonNote color="danger" className="mt-2 block text-[11px]">{form.errors.amount}</IonNote>
           ) : null}
 
           <IonSegment

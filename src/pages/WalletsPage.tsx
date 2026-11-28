@@ -201,7 +201,7 @@ export function WalletsPage() {
 
               <section className="mt-7">
                 <h2 className="divider-label">Activas</h2>
-                <div className="surface-card px-4">
+                <div className="surface-card px-5">
                   {active.length === 0 ? (
                     <p className="py-6 text-center text-xs text-[var(--text-muted)]">No hay carteras activas</p>
                   ) : (
@@ -213,7 +213,7 @@ export function WalletsPage() {
               {archived.length > 0 ? (
                 <section className="mt-7">
                   <h2 className="divider-label">Archivadas</h2>
-                  <div className="surface-card px-4">{archived.map(renderWallet)}</div>
+                  <div className="surface-card px-5">{archived.map(renderWallet)}</div>
                 </section>
               ) : null}
             </div>

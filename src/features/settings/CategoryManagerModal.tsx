@@ -105,7 +105,7 @@ export function CategoryManagerModal({ open, onDismiss }: Props) {
         {(['income', 'expense'] as const).map((kind) => (
           <section key={kind} className="mb-5">
             <h3 className="divider-label">{kind === 'income' ? 'Ingresos' : 'Gastos'}</h3>
-            <div className="surface-card px-4">
+            <div className="surface-card px-5">
               {categories
                 .filter((category) => category.kind === kind)
                 .map((category) => (

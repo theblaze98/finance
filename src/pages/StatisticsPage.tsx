@@ -119,19 +119,19 @@ export function StatisticsPage() {
                     <span className="eyebrow">{display}</span>
                   </div>
                   <div className="grid grid-cols-3 gap-2">
-                    <div className="metric-card !p-3">
+                    <div className="metric-card !p-4">
                       <div className="metric-label">Ingresos</div>
                       <div className="amount-primary value-positive mt-2 block !text-[12px]">
                         <CurrencyAmount minor={totals.incomeMinor} currency={display} />
                       </div>
                     </div>
-                    <div className="metric-card !p-3">
+                    <div className="metric-card !p-4">
                       <div className="metric-label">Gastos</div>
                       <div className="amount-primary value-negative mt-2 block !text-[12px]">
                         <CurrencyAmount minor={totals.expenseMinor} currency={display} />
                       </div>
                     </div>
-                    <div className="metric-card !p-3">
+                    <div className="metric-card !p-4">
                       <div className="metric-label">Neto</div>
                       <div className="amount-primary mt-2 block !text-[12px]">
                         <CurrencyAmount minor={totals.netMinor} currency={display} showSign />
@@ -146,7 +146,7 @@ export function StatisticsPage() {
                   <h2 className="section-title">Ingresos frente a gastos</h2>
                   <span className="eyebrow">Por {period === 'day' ? 'día' : period === 'week' ? 'semana' : 'mes'}</span>
                 </div>
-                <div className="surface-card p-4">
+                <div className="surface-card p-5">
                   <IncomeExpenseChart data={comparison} currency={display} />
                   <div className="chart-legend">
                     <span className="chart-legend-item"><span className="legend-dot income" />Ingresos</span>
@@ -160,7 +160,7 @@ export function StatisticsPage() {
                   <h2 className="section-title">Distribución por categoría</h2>
                   <span className="eyebrow">Mes actual</span>
                 </div>
-                <div className="surface-card p-4">
+                <div className="surface-card p-5">
                   <CategoryPie slices={categories} currency={display} />
                   {categories.length > 0 ? (
                     <div className="mt-2 space-y-2">
@@ -186,7 +186,7 @@ export function StatisticsPage() {
                   <h2 className="section-title">Evolución del patrimonio</h2>
                   <span className="eyebrow">6 meses</span>
                 </div>
-                <div className="surface-card p-4">
+                <div className="surface-card p-5">
                   <EquityChart data={equity} currency={display} />
                 </div>
               </section>
@@ -198,7 +198,7 @@ export function StatisticsPage() {
                     {summaries.length} {summaries.length === 1 ? 'período' : 'períodos'}
                   </span>
                 </div>
-                <div className="surface-card px-4">
+                <div className="surface-card px-5">
                   {summaries.length === 0 ? (
                     <p className="py-6 text-center text-xs text-[var(--text-muted)]">Sin datos para este período</p>
                   ) : (

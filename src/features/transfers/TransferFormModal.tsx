@@ -126,7 +126,7 @@ export function TransferFormModal({ open, onDismiss }: Props) {
             />
           </div>
           {form.errors.amount ? (
-            <IonNote color="danger" className="mt-1.5 block text-[11px]">{form.errors.amount}</IonNote>
+            <IonNote color="danger" className="mt-2 block text-[11px]">{form.errors.amount}</IonNote>
           ) : null}
 
           {from && to && appliedRate ? (

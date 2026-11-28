@@ -28,6 +28,11 @@
   --focus-ring: rgba(250, 250, 250, 0.08);
   --negative-ring: rgba(239, 68, 68, 0.14);
 
+  /* Ritmo visual compartido: controles y superficies respiran más. */
+  --radius-control: 12px;
+  --radius-card: 14px;
+  --control-padding-x: 16px;
+
   --ion-color-primary: #fafafa;
   --ion-color-primary-rgb: 250, 250, 250;
   --ion-color-primary-contrast: #09090b;
@@ -169,7 +174,9 @@ ion-title {
 
 ion-toolbar ion-button {
   --color: var(--text-secondary);
-  --border-radius: 8px;
+  --border-radius: 10px;
+  --padding-start: 12px;
+  --padding-end: 12px;
   font-size: 13px;
   font-weight: 500;
   text-transform: none;
@@ -177,7 +184,9 @@ ion-toolbar ion-button {
 }
 
 ion-button {
-  --border-radius: 9px;
+  --border-radius: 11px;
+  --padding-start: 16px;
+  --padding-end: 16px;
   --box-shadow: none;
   font-family: 'Geist Sans', sans-serif;
   font-weight: 500;
@@ -208,7 +217,8 @@ ion-button[type='submit'],
 ion-button.primary-action {
   --background: var(--text);
   --color: var(--bg);
-  min-height: 46px;
+  --border-radius: 12px;
+  min-height: 50px;
   font-weight: 600;
 }
 
@@ -226,8 +236,10 @@ ion-list {
 
 ion-item {
   --border-color: var(--border);
-  --padding-start: 14px;
-  --inner-padding-end: 14px;
+  --padding-start: 16px;
+  --inner-padding-end: 16px;
+  --padding-top: 6px;
+  --padding-bottom: 6px;
 }
 
 ion-label h3,
@@ -246,9 +258,11 @@ ion-searchbar {
   --placeholder-color: var(--text-muted);
   --icon-color: var(--text-muted);
   --box-shadow: none;
-  --border-radius: 10px;
+  --border-radius: var(--radius-control);
+  --padding-start: 16px;
+  --padding-end: 16px;
   padding-inline: 0;
-  min-height: 46px;
+  min-height: 50px;
   border: 1px solid var(--border);
   transition: border-color 140ms ease, box-shadow 140ms ease;
 }
@@ -264,11 +278,12 @@ ion-textarea[fill='solid'][rows] {
   --background: var(--bg-secondary);
   --color: var(--text);
   --placeholder-color: var(--text-muted);
-  --border-radius: 10px;
-  --padding-start: 13px;
-  --padding-end: 13px;
+  --highlight-color-focused: transparent;
+  --border-radius: var(--radius-control);
+  --padding-start: var(--control-padding-x);
+  --padding-end: var(--control-padding-x);
   border: 1px solid var(--border);
-  min-height: 46px;
+  min-height: 50px;
   font-size: 14px;
   transition: border-color 140ms ease, box-shadow 140ms ease, background 140ms ease;
 }
@@ -293,13 +308,13 @@ ion-textarea[fill='solid'][rows][disabled] {
 }
 
 ion-textarea[fill='solid'][rows] {
-  min-height: 72px;
+  min-height: 88px;
 }
 
 ion-textarea[fill='solid'][rows]::part(native) {
-  padding-top: 13px;
-  padding-bottom: 11px;
-  line-height: 1.45;
+  padding-top: 16px;
+  padding-bottom: 14px;
+  line-height: 1.5;
   resize: none;
 }
 
@@ -325,11 +340,12 @@ ion-textarea[fill='solid'][rows] textarea::placeholder {
 ion-datetime.md.hydrated {
   --background: var(--bg-secondary);
   --color: var(--text);
-  --border-radius: 10px !important;
+  --border-radius: var(--radius-control) !important;
   --wheel-highlight-background: var(--surface-elevated);
   width: 100%;
+  min-height: 50px;
   border: 1px solid var(--border);
-  border-radius: 10px;
+  border-radius: var(--radius-control);
   transition: border-color 140ms ease, box-shadow 140ms ease;
 }
 
@@ -341,9 +357,9 @@ ion-datetime.md.hydrated:focus-within {
 ion-segment {
   --background: var(--surface);
   border: 1px solid var(--border);
-  border-radius: 9px;
-  padding: 2px;
-  min-height: 38px;
+  border-radius: var(--radius-control);
+  padding: 4px;
+  min-height: 44px;
 }
 
 ion-segment-button {
@@ -351,8 +367,8 @@ ion-segment-button {
   --color: var(--text-secondary);
   --color-checked: var(--text);
   --indicator-color: transparent;
-  --border-radius: 7px;
-  min-height: 34px;
+  --border-radius: 9px;
+  min-height: 36px;
   font-size: 12px;
   font-weight: 500;
   text-transform: none;
@@ -374,15 +390,15 @@ ion-toast {
 }
 
 ion-modal {
-  --border-radius: 16px;
+  --border-radius: 20px;
 }
 
 ion-alert {
-  --border-radius: 12px;
+  --border-radius: 14px;
 }
 
 ion-toast {
-  --border-radius: 10px;
+  --border-radius: 12px;
   --box-shadow: none;
   border: 1px solid var(--border);
   font-size: 13px;
@@ -475,14 +491,14 @@ ion-tab-button ion-label {
 .surface-card {
   background: var(--surface);
   border: 1px solid var(--border);
-  border-radius: 12px;
+  border-radius: var(--radius-card);
   box-shadow: none;
 }
 
 .surface-raised {
   background: var(--surface-elevated);
   border: 1px solid var(--border);
-  border-radius: 12px;
+  border-radius: var(--radius-card);
 }
 
 .hairline {
@@ -491,10 +507,10 @@ ion-tab-button ion-label {
 
 .balance-hero {
   position: relative;
-  padding: 28px 22px 24px;
+  padding: 30px 24px 28px;
   background: var(--surface-elevated);
   border: 1px solid var(--border);
-  border-radius: 14px;
+  border-radius: 16px;
 }
 
 .hero-amount {
@@ -511,8 +527,8 @@ ion-tab-button ion-label {
   align-items: center;
   justify-content: space-between;
   gap: 12px;
-  margin-top: 18px;
-  padding-top: 14px;
+  margin-top: 20px;
+  padding-top: 16px;
   border-top: 1px solid var(--border);
   font-size: 11px;
   color: var(--text-secondary);
@@ -524,11 +540,12 @@ ion-tab-button ion-label {
   flex-direction: column;
   align-items: center;
   justify-content: center;
-  gap: 8px;
-  min-height: 74px;
+  gap: 10px;
+  min-height: 82px;
+  padding: 14px 10px;
   background: var(--surface);
   border: 1px solid var(--border);
-  border-radius: 12px;
+  border-radius: var(--radius-card);
   color: var(--text-secondary);
   font-size: 11px;
   font-weight: 500;
@@ -553,10 +570,10 @@ ion-tab-button ion-label {
 }
 
 .metric-card {
-  padding: 14px;
+  padding: 16px;
   background: var(--surface);
   border: 1px solid var(--border);
-  border-radius: 11px;
+  border-radius: var(--radius-card);
 }
 
 .metric-label {
@@ -592,21 +609,23 @@ ion-tab-button ion-label {
 .transaction-row {
   --background: var(--surface);
   --border-color: var(--border);
-  --padding-start: 12px;
-  --inner-padding-end: 12px;
+  --padding-start: 16px;
+  --inner-padding-end: 16px;
+  --padding-top: 8px;
+  --padding-bottom: 8px;
   border: 1px solid var(--border);
-  border-radius: 11px;
-  margin-bottom: 8px;
+  border-radius: var(--radius-card);
+  margin-bottom: 10px;
 }
 
 .transaction-icon {
   display: flex;
   align-items: center;
   justify-content: center;
-  width: 34px;
-  height: 34px;
+  width: 38px;
+  height: 38px;
   border: 1px solid var(--border);
-  border-radius: 9px;
+  border-radius: 11px;
   background: var(--surface-elevated);
   color: var(--text-secondary);
 }
@@ -651,7 +670,7 @@ ion-tab-button ion-label {
   display: inline-flex;
   align-items: center;
   gap: 6px;
-  padding: 5px 9px;
+  padding: 6px 12px;
   border: 1px solid var(--border);
   border-radius: 999px;
   background: var(--surface);
@@ -665,7 +684,7 @@ ion-tab-button ion-label {
   display: flex;
   align-items: center;
   gap: 10px;
-  margin: 22px 0 12px;
+  margin: 26px 0 14px;
   color: var(--text-muted);
   font-size: 10px;
   font-weight: 600;
@@ -681,16 +700,18 @@ ion-tab-button ion-label {
 }
 
 .form-sheet {
-  padding-top: 4px;
+  padding-top: 10px;
+  padding-bottom: 8px;
 }
 
 .field-label,
 .field > label {
   display: block;
-  margin-bottom: 6px;
+  margin-bottom: 8px;
   font-size: 10px;
   font-weight: 600;
-  letter-spacing: 0.12em;
+  line-height: 1.4;
+  letter-spacing: 0.1em;
   text-transform: uppercase;
   color: var(--text-muted);
   transition: color 140ms ease;
@@ -714,14 +735,22 @@ ion-tab-button ion-label {
   box-shadow: 0 0 0 3px var(--negative-ring);
 }
 
+.field.has-error .amount-shell {
+  border-color: var(--negative);
+}
+
+.field.has-error .amount-shell:focus-within {
+  box-shadow: 0 0 0 3px var(--negative-ring);
+}
+
 ion-input.amount-input[fill='solid'] {
   --background: transparent;
   --border-radius: 0;
   --border-width: 0;
   --padding-start: 0;
   --padding-end: 0;
-  --padding-top: 8px;
-  --padding-bottom: 10px;
+  --padding-top: 4px;
+  --padding-bottom: 6px;
   border: 0;
   min-height: 0;
   box-shadow: none;
@@ -746,7 +775,7 @@ ion-input.amount-input[fill='solid'] .native-input::placeholder {
   align-items: center;
   justify-content: space-between;
   gap: 12px;
-  padding: 9px 0;
+  padding: 12px 0;
   border-bottom: 1px solid var(--border);
   font-size: 12px;
 }
@@ -768,7 +797,7 @@ ion-input.amount-input[fill='solid'] .native-input::placeholder {
 
 .modal-title {
   margin: 0;
-  padding: 18px 20px;
+  padding: 20px 22px;
   font-size: 15px;
   font-weight: 600;
   letter-spacing: -0.02em;
@@ -786,8 +815,9 @@ ion-input.amount-input[fill='solid'] .native-input::placeholder {
 }
 
 .recharts-default-tooltip {
+  padding: 10px 12px !important;
   border: 1px solid var(--border) !important;
-  border-radius: 9px !important;
+  border-radius: 12px !important;
   background: var(--surface-elevated) !important;
   color: var(--text) !important;
   font-family: 'Geist Sans', sans-serif !important;
@@ -824,14 +854,17 @@ ion-input.amount-input[fill='solid'] .native-input::placeholder {
 .amount-shell {
   display: flex;
   align-items: baseline;
-  gap: 10px;
-  border-bottom: 1px solid var(--border);
-  padding-right: 2px;
-  transition: border-color 140ms ease;
+  gap: 12px;
+  padding: 14px var(--control-padding-x);
+  background: var(--bg-secondary);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-control);
+  transition: border-color 140ms ease, box-shadow 140ms ease;
 }
 
 .amount-shell:focus-within {
-  border-bottom-color: var(--text);
+  border-color: var(--text-secondary);
+  box-shadow: 0 0 0 3px var(--focus-ring);
 }
 
 .amount-currency {
@@ -848,23 +881,23 @@ ion-input.amount-input[fill='solid'] .native-input::placeholder {
 
 .filter-panel {
   display: grid;
-  gap: 10px;
-  padding-top: 12px;
-  margin-bottom: 14px;
+  gap: 12px;
+  padding-top: 14px;
+  margin-bottom: 16px;
   border-top: 1px solid var(--border);
 }
 
 .filter-grid {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 8px;
+  gap: 10px;
 }
 
 .filter-grid ion-select[fill='solid'],
 .filter-grid ion-input[fill='solid']:not(.amount-input) {
-  --padding-start: 10px;
-  --padding-end: 10px;
-  min-height: 42px;
+  --padding-start: 12px;
+  --padding-end: 12px;
+  min-height: 46px;
   font-size: 12px;
 }
 
@@ -890,10 +923,10 @@ ion-input.amount-input[fill='solid'] .native-input::placeholder {
 }
 
 .wallet-summary {
-  padding: 18px;
+  padding: 20px;
   background: var(--surface-elevated);
   border: 1px solid var(--border);
-  border-radius: 12px;
+  border-radius: 16px;
 }
 
 .wallet-summary-value {
@@ -906,7 +939,7 @@ ion-input.amount-input[fill='solid'] .native-input::placeholder {
 }
 
 .wallet-row {
-  padding: 16px 0;
+  padding: 18px 0;
   border-bottom: 1px solid var(--border);
 }
 
@@ -949,9 +982,10 @@ ion-input.amount-input[fill='solid'] .native-input::placeholder {
 }
 
 .wallet-actions ion-button {
-  --padding-start: 8px;
-  --padding-end: 8px;
-  min-height: 30px;
+  --padding-start: 10px;
+  --padding-end: 10px;
+  --border-radius: 9px;
+  min-height: 34px;
   font-size: 11px;
 }
 
@@ -987,8 +1021,8 @@ ion-input.amount-input[fill='solid'] .native-input::placeholder {
   display: grid;
   grid-template-columns: 1fr 28px 1fr;
   align-items: center;
-  gap: 8px;
-  padding: 14px 0;
+  gap: 10px;
+  padding: 18px 0;
   border-top: 1px solid var(--border);
   border-bottom: 1px solid var(--border);
 }
@@ -997,26 +1031,26 @@ ion-input.amount-input[fill='solid'] .native-input::placeholder {
   display: flex;
   align-items: center;
   justify-content: center;
-  width: 28px;
-  height: 28px;
+  width: 30px;
+  height: 30px;
   border: 1px solid var(--border);
-  border-radius: 8px;
+  border-radius: 10px;
   color: var(--text-secondary);
   font-size: 15px;
 }
 
 .summary-block {
-  padding: 14px;
-  background: var(--surface);
-  border: 1px solid var(--border);
-  border-radius: 11px;
-}
-
-.settings-section {
   padding: 18px;
   background: var(--surface);
   border: 1px solid var(--border);
-  border-radius: 12px;
+  border-radius: var(--radius-card);
+}
+
+.settings-section {
+  padding: 20px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 16px;
 }
 
 .settings-section + .settings-section {
@@ -1042,7 +1076,7 @@ ion-input.amount-input[fill='solid'] .native-input::placeholder {
   align-items: center;
   justify-content: space-between;
   gap: 12px;
-  padding: 14px 0;
+  padding: 16px 0;
   border-bottom: 1px solid var(--border);
 }
 
@@ -1099,9 +1133,9 @@ ion-input.amount-input[fill='solid'] .native-input::placeholder {
   --color: var(--text);
   --box-shadow: none;
   border: 1px solid var(--border);
-  border-radius: 12px;
-  width: 48px;
-  height: 48px;
+  border-radius: 14px;
+  width: 50px;
+  height: 50px;
   font-size: 12px;
 }
 
@@ -1110,7 +1144,7 @@ ion-input.amount-input[fill='solid'] .native-input::placeholder {
   align-items: center;
   justify-content: space-between;
   gap: 10px;
-  padding: 10px 0;
+  padding: 12px 0;
   border-bottom: 1px solid var(--border);
   font-size: 11px;
 }
